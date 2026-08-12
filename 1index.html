@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shravya & Yeshwanth - Wedding Invitation</title>
+    <style>
+        :root {
+            --bg-gold: #fdfbf7;
+            --accent-gold: #d4af37;
+            --accent-dark: #8c6d23;
+            --text-main: #3c3228;
+            --text-light: #786e64;
+            --card-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mobile Viewport Container */
+        .phone-frame {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 880px;
+            background-color: var(--bg-gold);
+            position: relative;
+            overflow-y: auto;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            scrollbar-width: none;
+        }
+
+        .phone-frame::-webkit-scrollbar { display: none; }
+
+        /* --- ENVELOPE OVERLAY --- */
+        .envelope-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f4efea;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+            box-shadow: inset 0 0 80px rgba(212, 175, 55, 0.15);
+        }
+
+        .envelope-wrapper.open {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-body {
+            width: 88%;
+            height: 72%;
+            background: #fffdfa;
+            border: 2px solid #e8dec8;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+            background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px);
+            background-size: 18px 18px;
+        }
+
+        .wax-seal {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e6c667, #99731e);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            font-style: italic;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(153, 115, 30, 0.4);
+            border: 3px solid #ffffff;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        .tap-text {
+            margin-top: 24px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+        }
+
+        /* --- INVITATION MAIN CONTENT --- */
+        .invitation-body {
+            padding: 35px 22px;
+            text-align: center;
+            background-color: var(--bg-gold);
+            background-image: radial-gradient(#d4af37 0.4px, transparent 0.4px);
+            background-size: 24px 24px;
+        }
+
+        .header-subtitle {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+            margin-bottom: 8px;
+        }
+
+        .couple-names {
+            font-size: 28px;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-weight: normal;
+        }
+
+        .divider-gold {
+            width: 70px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+            margin: 16px auto;
+        }
+
+        /* --- SCRATCH CARD SECTION --- */
+        .scratch-title {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .scratch-grid {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .scratch-box {
+            position: relative;
+            width: 85px;
+            height: 70px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .scratch-reveal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scratch-val {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .scratch-lbl {
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        /* --- FAMILY SECTION --- */
+        .family-section {
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #f0e6d2;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .person-title {
+            font-size: 18px;
+            color: var(--accent-dark);
+            font-weight: bold;
+        }
+
+        .parents-text {
+            font-size: 13px;
+            color: var(--text-main);
+            margin-top: 2px;
+        }
+
+        /* --- MULTI-DAY SCHEDULE LIST --- */
+        .schedule-section {
+            margin-bottom: 25px;
+        }
+
+        .schedule-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #efe4d0;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .schedule-card:active {
+            transform: scale(0.98);
+        }
+
+        .card-date {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--accent-dark);
+            text-align: left;
+            width: 70px;
+        }
+
+        .card-info {
+            text-align: left;
+            flex-grow: 1;
+            padding-left: 12px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: bold;
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        /* --- COUNTDOWN TIMER --- */
+        .countdown-container {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #efe4d0;
+            margin-bottom: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .countdown-title {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+        }
+
+        .timer-grid {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timer-num {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        .timer-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* --- VENUE & MAP --- */
+        .venue-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #efe4d0;
+            box-shadow: var(--card-shadow);
+        }
+
+        .btn-maps {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- MODAL DIALOG --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 85%;
+            max-width: 340px;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-frame">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope-body">
+                <div class="wax-seal" onclick="openEnvelope()">S & Y</div>
+            </div>
+            <p class="tap-text">Tap seal to open invitation</p>
+        </div>
+
+        <div class="invitation-body">
+            <p class="header-subtitle">Welcome to the Wedding Ceremony of</p>
+            <h1 class="couple-names">Shravya & Yeshwanth</h1>
+
+            <div class="divider-gold"></div>
+
+            <div class="scratch-title">✨ Scratch to reveal the date ✨</div>
+            <div class="scratch-grid">
+                <div class="scratch-box">
+                    <div class="scratch-reveal">
+                        <span class="scratch-val">27</span>
+                        <span class="scratch-lbl">Day</span>
+                    </div>
+                    <canvas class="scratch-canvas" width="85" height="70"></canvas>
+                </div>
+                <div class="scratch-box">
+                    <div class="scratch-reveal">
+                        <span class="scratch-val">AUG</span>
+                        <span class="scratch-lbl">Month</span>
+                    </div>
+                    <canvas class="scratch-canvas" width="85" height="70"></canvas>
+                </div>
+                <div class="scratch-box">
+                    <div class="scratch-reveal">
+                        <span class="scratch-val">2026</span>
+                        <span class="scratch-lbl">Year</span>
+                    </div>
+                    <canvas class="scratch-canvas" width="85" height="70"></canvas>
+                </div>
+            </div>
+
+            <div class="family-section">
+                <div class="person-title">Shravya</div>
+                <p class="parents-text">D/o Mr. Srinivas Chowdary & Mrs. Gayathri</p>
+                <div class="divider-gold"></div>
+                <div class="person-title">Yeshwanth</div>
+                <p class="parents-text">S/o Mr. Lakshmi Prasad & Mrs. Sarala</p>
+            </div>
+
+            <div class="scratch-title">Wedding Events</div>
+            <div class="schedule-section">
+                <div class="schedule-card" onclick="showModal('Haldi Evening', '25th August 2026', 'Evening', 'Yellow Theme', 'Bride\'s Residence')">
+                    <div class="card-date">25 AUG<br>2026</div>
+                    <div class="card-info">
+                        <div class="card-title">Haldi Evening</div>
+                        <div class="card-sub">Yellow Theme • Bride's Residence</div>
+                    </div>
+                </div>
+
+                <div class="schedule-card" onclick="showModal('Pelli Kuturu', '26th August 2026', 'Morning', 'Ethnic Wear', 'Bride\'s Residence')">
+                    <div class="card-date">26 AUG<br>2026</div>
+                    <div class="card-info">
+                        <div class="card-title">Pelli Kuturu</div>
+                        <div class="card-sub">Ethnic Wear • Bride's Residence</div>
+                    </div>
+                </div>
+
+                <div class="schedule-card" onclick="showModal('Pelli & Reception', '27th August 2026', '6:00 PM Onwards | Muhurtham: 11:42 PM', 'Traditional Wear', 'Bapuji Samudaya Bhavan')">
+                    <div class="card-date">27 AUG<br>2026</div>
+                    <div class="card-info">
+                        <div class="card-title">Pelli & Reception</div>
+                        <div class="card-sub">Traditional Wear • Bapuji Samudaya Bhavan</div>
+                    </div>
+                </div>
+
+                <div class="schedule-card" onclick="showModal('Vratam', '28th August 2026', 'Morning', 'Decent & Elegant Wear', 'Groom\'s Residence')">
+                    <div class="card-date">28 AUG<br>2026</div>
+                    <div class="card-info">
+                        <div class="card-title">Vratam</div>
+                        <div class="card-sub">Decent & Elegant • Groom's Residence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="countdown-container">
+                <div class="countdown-title">The Celebration Begins In</div>
+                <div class="timer-grid">
+                    <div class="timer-unit"><span class="timer-num" id="d">00</span><span class="timer-label">Days</span></div>
+                    <div class="timer-unit"><span class="timer-num" id="h">00</span><span class="timer-label">Hours</span></div>
+                    <div class="timer-unit"><span class="timer-num" id="m">00</span><span class="timer-label">Mins</span></div>
+                    <div class="timer-unit"><span class="timer-num" id="s">00</span><span class="timer-label">Secs</span></div>
+                </div>
+            </div>
+
+            <div class="venue-card">
+                <p style="font-size: 11px; color: var(--text-light); text-transform: uppercase;">Main Venue</p>
+                <h3 style="font-size: 17px; margin: 6px 0; color: var(--text-main);">Bapuji Samudaya Bhavan</h3>
+                <a href="https://maps.app.goo.gl/rvB7PHJ6fBiUbWxq8" target="_blank" class="btn-maps">Open in Google Maps</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="eventModal">
+        <div class="modal-card">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--accent-dark); font-size: 20px; margin-bottom: 8px;"></h2>
+            <p id="modalDate" style="font-size: 13px; font-weight: bold; margin-bottom: 12px;"></p>
+            <div class="divider-gold"></div>
+            <p style="font-size: 13px; margin: 6px 0;"><strong>Time:</strong> <span id="modalTime"></span></p>
+            <p style="font-size: 13px; margin: 6px 0;"><strong>Dress Code:</strong> <span id="modalDress"></span></p>
+            <p style="font-size: 13px; margin: 6px 0;"><strong>Venue:</strong> <span id="modalVenue"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Open Envelope Function
+        function openEnvelope() {
+            document.getElementById('envelopeWrapper').classList.add('open');
+        }
+
+        // Modal Controls
+        function showModal(title, date, time, dress, venue) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDate').innerText = date;
+            document.getElementById('modalTime').innerText = time;
+            document.getElementById('modalDress').innerText = dress;
+            document.getElementById('modalVenue').innerText = venue;
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').style.display = 'none';
+        }
+
+        // Scratch Card Logic
+        const canvases = document.querySelectorAll('.scratch-canvas');
+        canvases.forEach(canvas => {
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#dcd2bd';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#8c6d23';
+            ctx.font = '10px Georgia';
+            ctx.textAlign = 'center';
+            ctx.fillText('Scratch', canvas.width / 2, canvas.height / 2 + 3);
+
+            let isDrawing = false;
+            function scratch(e) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 14, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+            canvas.addEventListener('touchmove', scratch);
+            canvas.addEventListener('touchend', () => isDrawing = false);
+        });
+
+        // Countdown Timer Logic
+        const targetDate = new Date('August 27, 2026 18:00:00').getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance > 0) {
+                document.getElementById('d').innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById('h').innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('m').innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('s').innerText = Math.floor((distance % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
